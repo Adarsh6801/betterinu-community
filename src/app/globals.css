@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* Colours, type and corners follow betterinu.com. */
+@theme {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo-black), var(--font-archivo), sans-serif;
+  --font-lead: var(--font-diphylleia), Georgia, serif;
+  --color-ink: #101613;
+  --color-muted: #56635b;
+  --color-line: #d9e3dc;
+  --color-control: #a9bbae;
+  --color-canvas: #f4f7f4;
+  --color-brand: #186332;
+  --color-brand-dark: #113c21;
+  --color-brand-soft: #e4f3e9;
+  --color-mark: #008236;
+  --color-deep: #1a2e25;
+  --color-sun: #f7d747;
+  --color-sun-soft: #fdf6d3;
+  --color-danger: #a5281f;
+  --color-danger-soft: #fbe9e7;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+}
+
+@layer base {
+  body { @apply overflow-x-clip bg-canvas text-ink antialiased; }
+  h1, h2 { @apply font-display font-normal tracking-tight text-balance; }
+  h1 { @apply text-3xl sm:text-4xl; }
+  h2 { @apply text-xl; }
+  h3 { @apply text-base font-bold; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-mark; }
+  button:not(:disabled), summary, select { cursor: pointer; }
+  ::selection { @apply bg-mark text-white; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2.5 rounded-lg px-5 py-2 text-center font-mono text-sm font-bold text-white transition-[filter,background-color] hover:brightness-90 disabled:opacity-55; background-image: linear-gradient(90deg, #186332, #23834a); }
+  .btn-quiet { @apply border border-brand/60 bg-white text-brand hover:bg-brand-soft hover:brightness-100; background-image: none; }
+  .btn-danger { @apply border border-danger/40 bg-white text-danger hover:bg-danger-soft hover:brightness-100; background-image: none; }
+  .btn-small { @apply min-h-9 px-3 py-1 text-xs; }
+  .arrow { @apply transition-transform; }
+  :is(a, button):hover > .arrow { transform: translate(2px, -2px); }
+  .panel { @apply rounded-xl border border-line bg-white p-5 sm:p-7; }
+  .field { @apply grid gap-1.5 text-sm font-semibold; }
+  .input { @apply min-h-11 w-full rounded-lg border border-control bg-white px-3 py-2 text-base font-normal text-ink sm:text-sm; }
+  .hint { @apply text-sm font-normal text-muted; }
+  .link { @apply font-semibold text-brand underline underline-offset-3 hover:text-brand-dark; }
+  .lead { @apply font-lead text-lg leading-relaxed text-muted; }
+  .notice { @apply rounded-lg border-l-4 px-4 py-3 text-sm wrap-anywhere; }
+  .notice-ok { @apply border-mark bg-brand-soft text-brand-dark; }
+  .notice-error { @apply border-danger bg-danger-soft text-danger; }
+  .notice-warn { @apply border-sun bg-sun-soft text-[#5c4a00]; }
+  .table { @apply w-full text-left text-sm; }
+  .table th { @apply border-b border-line px-3 py-2 font-semibold text-muted; }
+  .table td { @apply border-b border-line px-3 py-3 align-top; }
+
+  /* The green block behind a key word, as on the main Betterinu site. */
+  .mark { @apply inline-block px-[0.12em] text-white; background: linear-gradient(var(--color-mark), var(--color-mark)) no-repeat 0 0 / 100% 100%; }
+  .bleed { margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); }
+}
+
+/* The admin panel is a working tool: smaller headings, compact controls. */
+@layer components {
+  .admin h1 { @apply text-2xl sm:text-[1.7rem]; }
+  .admin h2 { @apply text-lg; }
+  .admin .btn { @apply min-h-10 px-4 font-sans font-semibold; }
+  .admin .btn-small { @apply min-h-8 px-3; }
+  .admin .input { @apply min-h-10; }
+  .admin .panel { @apply p-5 sm:p-6; }
+  .admin .table th { @apply bg-canvas px-4 py-2.5 text-xs whitespace-nowrap; }
+  .admin .table td { @apply px-4 py-3 align-middle; }
+  .admin .table tbody tr:last-child td { @apply border-b-0; }
+  .admin .table tbody tr { @apply hover:bg-canvas/70; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mark-in { animation: mark-in 0.7s cubic-bezier(0.7, 0, 0.2, 1) 0.15s backwards; }
+  @keyframes mark-in { from { background-size: 0 100%; color: var(--color-mark); } }
+}
+
+/* Posts and comments, written in Markdown. */
+@layer components {
+  .prose { @apply leading-relaxed wrap-anywhere; }
+  .prose > * + * { @apply mt-3.5; }
+  .prose p { @apply whitespace-pre-line; }
+  .prose h3 { @apply mt-6 text-lg; }
+  .prose h4 { @apply mt-5 font-bold; }
+  .prose a { @apply font-semibold text-brand underline underline-offset-3; }
+  .prose ul { @apply list-disc space-y-1 pl-6; }
+  .prose ol { @apply list-decimal space-y-1 pl-6; }
+  .prose blockquote { @apply border-l-4 border-line pl-4 text-muted; }
+  .prose hr { @apply border-line; }
+  .prose th, .prose td { @apply border border-line px-3 py-1.5 text-left text-sm; }
+  .prose :not(pre) > code { @apply rounded-sm bg-brand-soft px-1.5 py-0.5 font-mono text-[0.88em]; }
+  .prose pre { @apply overflow-x-auto rounded-lg bg-deep p-4 text-sm leading-relaxed text-[#e6efe9]; }
+  .prose pre code { @apply font-mono; overflow-wrap: normal; }
+  .hljs-comment, .hljs-quote { color: #93a89b; font-style: italic; }
+  .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-type { color: #f7d747; }
+  .hljs-string, .hljs-regexp, .hljs-addition { color: #8fdca9; }
+  .hljs-number, .hljs-symbol, .hljs-deletion { color: #f4ab8f; }
+  .hljs-title, .hljs-attr, .hljs-attribute, .hljs-name, .hljs-built_in { color: #9fd0f5; }
+}
